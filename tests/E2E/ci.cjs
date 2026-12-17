@@ -170,6 +170,8 @@ async function cli(job, root, scope, token, password) {
     child.once('close', (code, signal) => resolve({ exit: code, signal }));
   });
   write(path.join(job.artifacts, 'cli-exit.json'), exit); // Preserve before any metadata/report handling.
+  const stateFile = path.join(job.privateDir, 'dispatch-state.json');
+  if (fs.existsSync(stateFile)) fs.copyFileSync(stateFile, path.join(job.artifacts, 'dispatch-state.json'));
   if (pending) fs.appendFileSync(log, lib.redact(pending, secrets));
   if (fs.existsSync(report)) fs.writeFileSync(path.join(job.artifacts, 'report.xml'), lib.redact(fs.readFileSync(report, 'utf8'), secrets));
   return exit.exit;
@@ -239,7 +241,9 @@ async function main(mode = process.argv[2], env = process.env, localCheck = {}) 
       fs.mkdirSync(phaseJob.privateDir, { recursive: true, mode: 0o700 });
       fs.mkdirSync(phaseJob.artifacts, { recursive: true });
       actualExit = await cli(phaseJob, root, selected, token, values.password);
-      const dispatch = JSON.parse(fs.readFileSync(path.join(phaseJob.privateDir, 'dispatch.json')));
+      const dispatchFile = path.join(phaseJob.privateDir, 'dispatch.json');
+      assert(fs.existsSync(dispatchFile), 'CLI exited before recording a run ID; inspect the phase cli.log');
+      const dispatch = JSON.parse(fs.readFileSync(dispatchFile));
       write(path.join(phaseJob.artifacts, 'run.json'), dispatch);
       console.log('testRigor run ID: ' + dispatch.runId + '; public route remains unverified');
       const run = (await api(suite, token, '/runs/' + dispatch.runId)).data;

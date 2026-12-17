@@ -132,7 +132,10 @@ test('actual CLI fetch hook reserves one start and blocks busy suites and creden
   let busy = true;
   let starts = 0;
   globalThis.fetch = async (url, options) => {
-    if (String(url).endsWith('/status')) return Response.json({ status: busy ? 'Running' : 'Finished' });
+    if (String(url).endsWith('/status')) {
+      assert.equal(new Headers(options.headers).get('accept'), 'application/json', 'Idle reads must negotiate JSON');
+      return Response.json({ status: busy ? 'Running' : 'Finished' });
+    }
     starts++;
     assert.equal(JSON.parse(options.body).forceCancelPreviousTesting, false);
     return Response.json({ taskId: 'owned-run' });

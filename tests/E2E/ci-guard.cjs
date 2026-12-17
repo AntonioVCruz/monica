@@ -31,16 +31,19 @@ globalThis.fetch = async (input, init = {}) => {
     assert.equal(url.pathname, prefix + '/retest');
     assert(!dispatched, 'Second cloud start blocked');
     const body = guardSubmission(JSON.parse(init.body), scope);
-    const status = await original(url.origin + prefix + '/status', { headers: { 'auth-token': token }, redirect: 'error' });
+    write(path.join(directory, 'dispatch-state.json'), { reserved: false, postSent: false, stage: 'idle-check' });
+    const status = await original(url.origin + prefix + '/status', { headers: { Accept: 'application/json', 'auth-token': token }, redirect: 'error' });
     assert(status.ok && (await status.json()).status === 'Finished', 'Suite is busy or unavailable');
     // Reserve before transmission. An ambiguous response must never cause another start.
     fs.writeFileSync(path.join(directory, 'reserved'), new Date().toISOString(), { flag: 'wx', mode: 0o600 });
+    write(path.join(directory, 'dispatch-state.json'), { reserved: true, postSent: true, stage: 'dispatch' });
     dispatched = true;
     const response = await original(input, { ...init, body: JSON.stringify(body), redirect: 'error' });
     const result = await response.clone().json();
     actualRunId = result.taskId || result.data?.taskId;
     assert(/^[a-zA-Z0-9-]+$/.test(actualRunId || ''), 'Dispatch returned no run identity');
     write(path.join(directory, 'dispatch.json'), { runId: actualRunId, at: new Date().toISOString() });
+    write(path.join(directory, 'dispatch-state.json'), { reserved: true, postSent: true, runId: actualRunId, stage: 'response-received' });
     return response;
   }
   assert.equal(method, 'GET');
