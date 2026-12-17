@@ -1,0 +1,17 @@
+{
+  "suiteId": "xqQGX5Nb4vYqQkNiW",
+  "cliVersion": "3.0.0",
+  "nodeVersion": "22.15.0",
+  "vaultName": "E2E Exploration",
+  "startPath": "/vaults/e2e-exploration",
+  "caseLabel": "monica-exploration-20261216",
+  "operatorConfirmedAt": "2026-12-17",
+  "profile": {
+    "failedCaseReruns": 0,
+    "previousClickRetries": false,
+    "sequential": true,
+    "inheritanceAddsScope": false,
+    "publicPasswordMasked": true
+  },
+  "strictSyntaxContentSha256": "a4d25712bd6fe096a4299183e3d3fb916a3ce7c6bf6faa39ddd39e01e6d30793"
+}

@@ -4,6 +4,8 @@
 /public/build
 /public/hot
 /vendor
+/build
+/.playwright-cli
 
 # What belongs to the machine outside the image. .env.docker is the environment the image ships
 # with, and is deliberately not listed here.

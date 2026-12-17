@@ -1,0 +1,6 @@
+{
+  "username": "pam.exploration@example.test",
+  "password": "REPLACE_WITH_LOCAL_SYNTHETIC_PASSWORD",
+  "vaultName": "E2E Exploration",
+  "futureDate": "15/01/2030"
+}

@@ -1,0 +1,10 @@
+// SPDX-FileCopyrightText: 2026 Monica contributors
+// SPDX-License-Identifier: AGPL-3.0-or-later
+click "People"
+click on the 1st "Add somebody"
+generate from regex "Jim[A-Z]{12}", then enter into "First name" and save as "contactName"
+click "Create the contact"
+check that page contains stored value from "contactName"
+reload
+check that page contains stored value from "contactName"
+check that page contains "Edit contact"

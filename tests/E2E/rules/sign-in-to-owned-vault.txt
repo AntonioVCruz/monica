@@ -1,0 +1,7 @@
+// SPDX-FileCopyrightText: 2026 Monica contributors
+// SPDX-License-Identifier: AGPL-3.0-or-later
+enter stored value "username" into "Email address"
+enter stored value "password" into "Password"
+click "Continue"
+check that page contains "People"
+check that page contains stored value from "vaultName"

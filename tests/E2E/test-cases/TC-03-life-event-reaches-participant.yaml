@@ -1,0 +1,50 @@
+# SPDX-FileCopyrightText: 2026 Monica contributors
+# SPDX-License-Identifier: AGPL-3.0-or-later
+labels: [monica-exploration-20261216]
+customSteps: |
+  sign-in-to-owned-vault
+  create-owned-contact
+  click "People"
+  click on the 1st "Add somebody"
+  generate from regex "Dwight[A-Z]{12}", then enter into "First name" and save as "otherName"
+  click "Create the contact"
+  click "People"
+  click stored value "contactName"
+  click "Add a life event"
+  enter "Marriage" into "Search every life event type"
+  click "Marriage"
+  enter "01/12/2026" into "When"
+  click "Add someone"
+  enter stored value "otherName" into "Search the people in this vault"
+  click stored value "otherName"
+  click "Done"
+  click "Summary"
+  generate from regex "OfficeEvent[A-Z]{12}", then enter into "Summary" and save as "eventTitle"
+  click "Add to the timeline"
+  reload
+  check that page contains stored value from "eventTitle"
+  click "Dashboard"
+  reload
+  check that page contains stored value from "eventTitle"
+  click "People"
+  click stored value "otherName"
+  reload
+  check that page contains stored value from "eventTitle"
+  hover over stored value "eventTitle"
+  click button string with parameters "Delete ${eventTitle}"
+  click "Delete life event"
+  reload
+  check that page doesn't contain stored value from "eventTitle"
+  click "People"
+  click stored value "contactName"
+  reload
+  check that page doesn't contain stored value from "eventTitle"
+  click "Vault settings"
+  click "Trash"
+  click string with parameters "Delete for good: ${eventTitle}"
+  click "Delete for good" below "This cannot be undone."
+  reload
+  check that page doesn't contain stored value from "eventTitle"
+  remove-owned-contact
+  save string with parameters "${otherName}" as "contactName"
+  remove-owned-contact
