@@ -1,0 +1,21 @@
+# SPDX-FileCopyrightText: 2026 Monica contributors
+# SPDX-License-Identifier: AGPL-3.0-or-later
+labels: [monica-exploration-20261216, monica-tc01-probe-20261216]
+customSteps: |
+  sign-in-to-owned-vault
+  create-owned-contact
+  click "Edit contact"
+  generate from regex "Halpert[A-Z]{12}", then enter into "Nickname" and save as "nickname"
+  click "Save the name"
+  reload
+  click "Edit contact"
+  check that input "First name" has value stored value "contactName"
+  check that input "Nickname" has value stored value "nickname"
+  click "Cancel"
+  click "People"
+  click stored value "contactName"
+  click "Edit contact"
+  check that input "First name" has value stored value "contactName"
+  check that input "Nickname" has value stored value "nickname"
+  click "Cancel"
+  remove-owned-contact

@@ -1,0 +1,39 @@
+# SPDX-FileCopyrightText: 2026 Monica contributors
+# SPDX-License-Identifier: AGPL-3.0-or-later
+name: monica-e2e-exploration
+services:
+  app:
+    image: monica-e2e:4ac6feb0736663b9ca781658f055b97670e6356b
+    entrypoint: [bash, /usr/local/bin/start-e2e.sh]
+    env_file: ../../build/e2e/app.env
+    environment:
+      APP_ENV: local
+      APP_DEBUG: "false"
+      APP_URL: http://127.0.0.1:13840
+      MONICA_SELF_HOSTED: "true"
+      DB_CONNECTION: sqlite
+      DB_DATABASE: /var/www/html/storage/database.sqlite
+      CACHE_STORE: database
+      QUEUE_CONNECTION: sync
+      SESSION_DRIVER: database
+      MAIL_MAILER: log
+      LOG_CHANNEL: single
+      SCOUT_DRIVER: database
+      NIGHTWATCH_ENABLED: "false"
+    ports:
+      - "127.0.0.1:13840:80"
+    volumes:
+      - storage:/var/www/html/storage
+      - ./start-local.sh:/usr/local/bin/start-e2e.sh:ro
+    networks: [isolated]
+    healthcheck:
+      test: [CMD, php, -r, "exit((int) ! @file_get_contents('http://127.0.0.1/up')); "]
+      interval: 10s
+      timeout: 5s
+      retries: 6
+      start_period: 90s
+networks:
+  isolated:
+    driver: bridge
+volumes:
+  storage:

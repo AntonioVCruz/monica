@@ -1,0 +1,33 @@
+# SPDX-FileCopyrightText: 2026 Monica contributors
+# SPDX-License-Identifier: AGPL-3.0-or-later
+labels: [monica-exploration-20261216]
+customSteps: |
+  sign-in-to-owned-vault
+  create-owned-contact
+  click "People"
+  click on the 1st "Add somebody"
+  generate from regex "Pam[A-Z]{12}", then enter into "First name" and save as "otherName"
+  click "Create the contact"
+  click "People"
+  click stored value "contactName"
+  click "Relationships"
+  click "Add to Family"
+  select "Parent ↔ Child" from "Relationship type"
+  click "Choose someone already written down"
+  enter stored value "otherName" into "Search this vault"
+  click stored value "otherName"
+  click "Add relationship"
+  reload
+  check that page contains stored value from "otherName"
+  check that page contains regex from string with parameters "${otherName}\s+Child"
+  click stored value "otherName"
+  click "Relationships"
+  reload
+  check that page contains stored value from "contactName"
+  check that page contains regex from string with parameters "${contactName}\s+Parent"
+  remove-owned-contact
+  click "People"
+  click stored value "otherName"
+  check that page doesn't contain stored value from "contactName"
+  save string with parameters "${otherName}" as "contactName"
+  remove-owned-contact

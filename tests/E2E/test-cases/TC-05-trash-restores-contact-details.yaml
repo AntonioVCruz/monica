@@ -1,0 +1,31 @@
+# SPDX-FileCopyrightText: 2026 Monica contributors
+# SPDX-License-Identifier: AGPL-3.0-or-later
+labels: [monica-exploration-20261216]
+customSteps: |
+  sign-in-to-owned-vault
+  create-owned-contact
+  click "Edit contact"
+  generate from regex "Schrute[A-Z]{12}", then enter into "Nickname" and save as "nickname"
+  click "Save the name"
+  click "Edit contact"
+  click "Delete the contact"
+  click "Delete the contact" below string with parameters "Delete ${contactName}?"
+  click "People"
+  reload
+  check that page doesn't contain stored value from "contactName"
+  click "Vault settings"
+  click "Trash"
+  check that page contains stored value from "contactName"
+  click string with parameters "Restore ${contactName}"
+  reload
+  check that page doesn't contain stored value from "contactName"
+  click "People"
+  click stored value "contactName"
+  click "Edit contact"
+  check that input "First name" has value stored value "contactName"
+  check that input "Nickname" has value stored value "nickname"
+  check that input "First name" has value stored value "contactName"
+  reload
+  check that input "Nickname" has value stored value "nickname"
+  click "Cancel"
+  remove-owned-contact

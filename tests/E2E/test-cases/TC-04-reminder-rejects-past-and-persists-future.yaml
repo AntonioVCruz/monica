@@ -1,0 +1,46 @@
+# SPDX-FileCopyrightText: 2026 Monica contributors
+# SPDX-License-Identifier: AGPL-3.0-or-later
+labels: [monica-exploration-20261216]
+customSteps: |
+  sign-in-to-owned-vault
+  create-owned-contact
+  scroll down until page contains button "Add"
+  click button "Add"
+  generate from regex "OfficeReminder[A-Z]{12}", then enter into "What should we remind you about?" and save as "reminderTitle"
+  enter "01/01/2000" into "Date"
+  click "Add reminder"
+  check that page contains "A reminder cannot start in the past."
+  click "Cancel"
+  click link "Reminders"
+  reload
+  check that page doesn't contain stored value from "reminderTitle"
+  click "People"
+  click stored value "contactName"
+  scroll down until page contains button "Add"
+  click button "Add"
+  enter stored value "reminderTitle" into "What should we remind you about?"
+  enter stored value "futureDate" into "Date"
+  click "Add reminder"
+  reload
+  check that page contains stored value from "reminderTitle"
+  click stored value "reminderTitle"
+  click "Edit"
+  check that input "What it should say" has value stored value "reminderTitle"
+  check that input "Date" has value stored value "futureDate"
+  click "Cancel"
+  click "Reminders"
+  check that page contains stored value from "reminderTitle"
+  click stored value "reminderTitle"
+  click "More actions"
+  click "Delete reminder"
+  click "Delete reminder" below "Delete this reminder?"
+  click "Reminders"
+  reload
+  check that page doesn't contain stored value from "reminderTitle"
+  click "Vault settings"
+  click "Trash"
+  click string with parameters "Delete for good: ${reminderTitle}"
+  click "Delete for good" below "This cannot be undone."
+  reload
+  check that page doesn't contain stored value from "reminderTitle"
+  remove-owned-contact

@@ -1,0 +1,18 @@
+// SPDX-FileCopyrightText: 2026 Monica contributors
+// SPDX-License-Identifier: AGPL-3.0-or-later
+// Only the newly generated contactName may be removed. Never empty the vault trash.
+click "People"
+click stored value "contactName"
+check that page contains stored value from "contactName"
+click "Edit contact"
+click "Delete the contact"
+click "Delete the contact" below string with parameters "Delete ${contactName}?"
+click "People"
+check that page doesn't contain stored value from "contactName"
+click "Vault settings"
+click "Trash"
+check that page contains stored value from "contactName"
+click string with parameters "Delete for good: ${contactName}"
+click "Delete for good" below "This cannot be undone."
+reload
+check that page doesn't contain stored value from "contactName"
